@@ -1,60 +1,86 @@
-# Multi-Head Speaker Identification Using Deep Learning
+# NeuroFusionNet: Multi-Head Speaker Identification
 
 ## Project Overview
 
-This project implements a deep learning-based speaker identification system that recognizes individual speakers from their speech signals. The system uses MFCC and Mel-Spectrogram features to capture important speech characteristics and applies a deep learning architecture incorporating multi-head attention for effective speaker representation learning.
+NeuroFusionNet is a multimodal deep learning framework designed for speaker identification and dysarthric speech classification. The proposed architecture combines multiple acoustic feature representations with deep neural network components to learn speaker-specific and speech-related characteristics.
 
-## Objectives
-- Extract meaningful features from speech signals.
-- Learn speaker-specific characteristics using deep learning.
-- Apply multi-head attention to improve feature representation.
-- Identify speakers based on their voice patterns.
-- Evaluate the model using appropriate performance metrics.
+The system integrates MFCC, Log-Mel Spectrogram, and Short-Time Fourier Transform (STFT) features through parallel CNN branches, followed by feature fusion, Multi-Head Attention, residual learning, BiLSTM, and Transformer-based temporal modeling.
 
-## Technologies Used
+## Architecture
+
+The proposed model consists of:
+
+1. Input speech preprocessing
+2. MFCC feature extraction (40 coefficients)
+3. Log-Mel Spectrogram extraction (80 filterbanks)
+4. STFT feature extraction (257 frequency bins)
+5. Parallel CNN feature encoders
+6. Feature-level fusion
+7. Four-head Multi-Head Attention
+8. Residual CNN blocks
+9. Bidirectional LSTM
+10. Transformer encoder
+11. Temporal Attention Pooling
+12. Multi-task classification heads
+
+### Output Tasks
+
+- Speaker Identification using an ArcFace-based classification head.
+- Dysarthria Detection using a binary classification head.
+
+## Datasets
+
+The implementation includes support for:
+
+- LibriSpeech
+- TORGO
+- Mozilla Common Voice
+
+The datasets are stored separately in Google Drive and are not included in this repository.
+
+Users must obtain the datasets separately and configure their dataset directory before running the notebook.
+
+## Technologies
+
 - Python
-- Google Colab
-- TensorFlow / Keras
+- PyTorch
+- TorchAudio
 - Librosa
 - NumPy
 - Pandas
-- Matplotlib
 - Scikit-learn
+- Matplotlib
+- Seaborn
+- Google Colab
 
-## Dataset
+## Training Configuration
 
-The training dataset is stored separately in Google Drive and is not included in this repository.
+- Audio sampling rate: 16 kHz
+- Audio segment duration: 3 seconds
+- Batch size: 16
+- Training epochs: 10
+- Optimizer: AdamW
+- Learning-rate scheduler: Cosine Annealing
+- Regularization: SpecAugment
+- Speaker classification: ArcFace-based head
 
-Users must download or obtain the dataset separately and configure the dataset path in the notebook before execution.
+## Repository Contents
 
-## Implementation
+- `multihead speaker identification.ipynb` – Complete project implementation.
 
-The complete implementation is provided in the Jupyter Notebook:
-
-`Multi_Head_Speaker_Identification.ipynb`
-
-The notebook contains:
-1. Data loading and preprocessing
-2. Speech signal processing
-3. MFCC feature extraction
-4. Mel-Spectrogram feature extraction
-5. Deep learning model construction
-6. Multi-head attention mechanism
-7. Model training and validation
-8. Speaker identification and testing
-9. Performance evaluation and visualization
-
-## Execution
+## How to Run
 
 1. Open the notebook using Google Colab.
-2. Connect your Google Drive.
-3. Configure the dataset directory.
-4. Run the notebook cells sequentially.
-5. Observe training results and evaluation metrics.
+2. Connect Google Drive.
+3. Obtain the required datasets.
+4. Configure the dataset paths.
+5. Install the required dependencies.
+6. Execute the notebook cells sequentially.
+7. Review the training and evaluation outputs.
 
-## Project Type
+## Project Category
 
-B.Tech Final Year Major Project
+B.Tech Final-Year Major Project
 
 ## Author
 
